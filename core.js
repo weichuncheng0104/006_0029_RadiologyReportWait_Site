@@ -44,6 +44,9 @@ export function validateData(obj) {
     && !(Number.isFinite(it.completionRate) && it.completionRate >= 0 && it.completionRate <= 100));
   if (badRate) return { ok: false, error: 'bad completionRate' };
   if (obj.actual !== undefined && (!obj.actual || typeof obj.actual.captureDate !== 'string')) return { ok: false, error: 'bad actual' };
+  if (obj.actual && Object.hasOwn(obj.actual, 'capturedAt')) {
+    try { parseCapturedAt(obj.actual.capturedAt); } catch { return { ok: false, error: 'bad capturedAt' }; }
+  }
   if (obj.actual && (Object.hasOwn(obj.actual, 'examStart') || Object.hasOwn(obj.actual, 'examEnd'))
     && (typeof obj.actual.examStart !== 'string' || typeof obj.actual.examEnd !== 'string')) return { ok: false, error: 'bad exam range' };
   return { ok: true, data: obj };
@@ -173,7 +176,36 @@ export function parseRisText(text, stats) {
 export const RIS_JSON_SCHEMA = 'mjb3w001-list/1';
 const KNOWN_STATUSES = new Set([DONE_STATUS, ...PENDING_STATUSES, '尚未處理', '已發送', '編輯中']);
 
+// Shared row validation. fail(reason, message) must throw. strictDate: reject bad dates / untrimmed status (upload mode) instead of skip / trim.
+function parseListRows(rows, cols, fail, { strictDate }) {
+  const iDate = cols.indexOf('檢查日'); const iStatus = cols.indexOf('狀態'); const iItems = cols.indexOf('檢查項目');
+  if (iDate < 0 || iStatus < 0 || iItems < 0) fail('columns', 'JSON 缺少 檢查日／狀態／檢查項目 欄');
+  const out = [];
+  let skipped = 0; let examined = 0;
+  for (const r of rows) {
+    if (!Array.isArray(r) || r.length !== cols.length || [iDate, iStatus, iItems].some((i) => typeof r[i] !== 'string')) {
+      fail('row_format', 'JSON 列格式錯誤，請重新擷取');
+    }
+    const status = strictDate ? r[iStatus] : String(r[iStatus] ?? '').trim();
+    if (!KNOWN_STATUSES.has(status)) fail('unknown_status', `JSON 含未知狀態值「${status}」`);
+    if (status.startsWith('檢查畢')) examined += 1;
+    const m = strictDate
+      ? /^(\d{4})\/(\d{2})\/(\d{2})( \d{2}:\d{2}:\d{2})?$/.exec(r[iDate])
+      : /^(\d{4})\/(\d{2})\/(\d{2})\b/.exec(String(r[iDate] ?? '').trim());
+    if (!m || !isRealDate(Number(m[1]), Number(m[2]), Number(m[3]))) {
+      if (strictDate) fail('row_format', 'bad exam date');
+      skipped += 1; continue;
+    }
+    const items = String(r[iItems] ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
+    out.push({ examDate: `${m[1]}-${m[2]}-${m[3]}`, status, items });
+  }
+  // Real lists are mostly 檢查畢; none at all means the check-mark prefix was lost upstream.
+  if (rows.length > 0 && examined === 0) fail('no_examined', 'JSON 狀態欄沒有任何「檢查畢」，疑似擷取遺漏，請重新擷取');
+  return { out, skipped };
+}
+
 export function parseRisJson(obj, stats) {
+  const fail = (_reason, message) => { throw new Error(message); };
   if (!obj || obj.schema !== RIS_JSON_SCHEMA) throw new Error(`不支援的 JSON 格式（需為 ${RIS_JSON_SCHEMA}）`);
   const rows = obj.rows;
   if (!Array.isArray(rows) || obj.harvested !== obj.reported_total || rows.length !== obj.reported_total) {
@@ -181,24 +213,7 @@ export function parseRisJson(obj, stats) {
   }
   if (!Array.isArray(obj.warnings) || obj.warnings.length > 0) throw new Error('JSON 含擷取警告，請重新擷取');
   const cols = Array.isArray(obj.columns) ? obj.columns : [];
-  const iDate = cols.indexOf('檢查日'); const iStatus = cols.indexOf('狀態'); const iItems = cols.indexOf('檢查項目');
-  if (iDate < 0 || iStatus < 0 || iItems < 0) throw new Error('JSON 缺少 檢查日／狀態／檢查項目 欄');
-  const out = [];
-  let skipped = 0; let examined = 0;
-  for (const r of rows) {
-    if (!Array.isArray(r) || r.length !== cols.length || [iDate, iStatus, iItems].some((i) => typeof r[i] !== 'string')) {
-      throw new Error('JSON 列格式錯誤，請重新擷取');
-    }
-    const status = String(r[iStatus] ?? '').trim();
-    if (!KNOWN_STATUSES.has(status)) throw new Error(`JSON 含未知狀態值「${status}」`);
-    if (status.startsWith('檢查畢')) examined += 1;
-    const m = /^(\d{4})\/(\d{2})\/(\d{2})\b/.exec(String(r[iDate] ?? '').trim());
-    if (!m || !isRealDate(Number(m[1]), Number(m[2]), Number(m[3]))) { skipped += 1; continue; }
-    const items = String(r[iItems] ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
-    out.push({ examDate: `${m[1]}-${m[2]}-${m[3]}`, status, items });
-  }
-  // Real lists are mostly 檢查畢; none at all means the check-mark prefix was lost upstream.
-  if (rows.length > 0 && examined === 0) throw new Error('JSON 狀態欄沒有任何「檢查畢」，疑似擷取遺漏，請重新擷取');
+  const { out, skipped } = parseListRows(rows, cols, fail, { strictDate: false });
   if (stats) stats.skipped = skipped;
   return out;
 }
@@ -216,6 +231,43 @@ export function parseCapturedAt(s) {
 function dayNumber(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+}
+
+// rrw-upload/1: contract for the serverless upload API. Throws UploadFormatError(reason) on any deviation.
+export const UPLOAD_SCHEMA = 'rrw-upload/1';
+export const UPLOAD_COLUMNS = ['檢查日', '狀態', '檢查項目'];
+const QUERY_SPAN_DAYS = 42;
+const CAPTURED_AT_SKEW_MS = 5 * 60 * 1000;
+
+export class UploadFormatError extends Error {
+  constructor(reason, message) {
+    super(message ?? reason);
+    this.name = 'UploadFormatError';
+    this.reason = reason;
+  }
+}
+
+export function parseUploadJson(obj, now) {
+  const fail = (reason, message) => { throw new UploadFormatError(reason, message); };
+  if (!obj || obj.schema !== UPLOAD_SCHEMA) fail('schema');
+  if (!Array.isArray(obj.columns) || obj.columns.length !== UPLOAD_COLUMNS.length
+    || obj.columns.some((c, i) => c !== UPLOAD_COLUMNS[i])) fail('columns');
+  const rows = obj.rows;
+  if (!Array.isArray(rows) || obj.harvested !== obj.reported_total || rows.length !== obj.reported_total) fail('count_mismatch');
+  if (!Array.isArray(obj.warnings) || obj.warnings.length > 0) fail('warnings');
+  let capturedAt;
+  try { capturedAt = parseCapturedAt(obj.captured_at); } catch { fail('captured_at'); }
+  if (capturedAt.getTime() > now.getTime() + CAPTURED_AT_SKEW_MS) fail('captured_at');
+  const q = obj.query;
+  if (!q || typeof q !== 'object' || q.醫師 !== '--All--' || q.狀態 !== '--All--' || q.檢查別 !== '--All--') fail('query_select');
+  const qm = typeof q.起迄日期 === 'string' ? /^(\d{4})\/(\d{2})\/(\d{2})~(\d{4})\/(\d{2})\/(\d{2})$/.exec(q.起迄日期) : null;
+  if (!qm || !isRealDate(Number(qm[1]), Number(qm[2]), Number(qm[3])) || !isRealDate(Number(qm[4]), Number(qm[5]), Number(qm[6]))) fail('query_range');
+  const start = dayNumber(`${qm[1]}-${qm[2]}-${qm[3]}`);
+  const end = dayNumber(`${qm[4]}-${qm[5]}-${qm[6]}`);
+  if (end !== dayNumber(taipeiDateString(capturedAt)) || end - start !== QUERY_SPAN_DAYS) fail('query_range');
+  if (rows.length === 0) fail('no_records');
+  const { out } = parseListRows(rows, UPLOAD_COLUMNS, fail, { strictDate: true });
+  return { records: out, capturedAt };
 }
 
 export function daysBetween(examDate, captureDate) {
@@ -290,8 +342,22 @@ export function buildNextData(data, weeksById, risResult, nowIso) {
   };
   if (risResult) {
     next.actual = { captureDate: risResult.captureDate, uploadedAt: nowIso, examStart: risResult.examStart, examEnd: risResult.examEnd };
+    if (risResult.capturedAt) next.actual.capturedAt = risResult.capturedAt;
   }
   return next;
+}
+
+// Capture-time rule: only a capture at least as new as the stored one may replace data.actual (missing = older).
+export function shouldReplaceActual(data, capturedAtIso) {
+  const cur = data?.actual?.capturedAt;
+  if (!cur) return true;
+  return parseCapturedAt(capturedAtIso).getTime() >= parseCapturedAt(cur).getTime();
+}
+
+// weeks always come from weeksById; actual is replaced only when risResult is not older than the stored capture.
+export function mergeForSave(freshData, weeksById, risResult, nowIso) {
+  const use = risResult && shouldReplaceActual(freshData, risResult.capturedAt) ? risResult : null;
+  return buildNextData(freshData, weeksById, use, nowIso);
 }
 
 export function taipeiDateTimeString(date) {
