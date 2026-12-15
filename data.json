@@ -1,54 +1,54 @@
 {
-  "lastUpdate": "2026-12-15T01:29:23.236Z",
+  "lastUpdate": "2026-12-15T05:20:44.990Z",
   "items": [
     {
       "id": "xray",
       "name": "X 光",
       "weeks": 5,
       "actualDays": 42,
-      "completionRate": 55.9
+      "completionRate": 55.2
     },
     {
       "id": "ct",
       "name": "CT",
       "weeks": 2,
       "actualDays": 14,
-      "completionRate": 92.1
+      "completionRate": 92.2
     },
     {
       "id": "mri",
       "name": "MRI",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 81.9
+      "completionRate": 80.7
     },
     {
       "id": "mammo",
       "name": "乳房攝影",
       "weeks": 2,
       "actualDays": 14,
-      "completionRate": 79.9
+      "completionRate": 86.8
     },
     {
       "id": "bmd",
       "name": "骨密度",
       "weeks": 2,
       "actualDays": 1,
-      "completionRate": 97.3
+      "completionRate": 98.2
     },
     {
       "id": "abd_us",
       "name": "腹部超音波",
       "weeks": 2,
       "actualDays": 7,
-      "completionRate": 91.6
+      "completionRate": 93.4
     },
     {
       "id": "breast_us",
       "name": "乳房超音波",
       "weeks": 2,
       "actualDays": 41,
-      "completionRate": 76.9
+      "completionRate": 77.6
     },
     {
       "id": "thyroid_us",
@@ -62,7 +62,7 @@
       "name": "頸動脈超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 41.4
+      "completionRate": 42.3
     },
     {
       "id": "vascular_us",
@@ -76,13 +76,14 @@
       "name": "其他超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 23.5
+      "completionRate": 23.6
     }
   ],
   "actual": {
     "captureDate": "2026-12-15",
-    "uploadedAt": "2026-12-15T01:29:23.236Z",
+    "uploadedAt": "2026-12-15T05:20:44.990Z",
     "examStart": "2026-11-03",
-    "examEnd": "2026-12-15"
+    "examEnd": "2026-12-15",
+    "capturedAt": "2026-12-15T05:19:58.421Z"
   }
 }
