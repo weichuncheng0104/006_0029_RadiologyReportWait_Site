@@ -1,15 +1,16 @@
 // Admin page: password unlocks the encrypted token, edit weeks, save via GitHub Contents API.
 import {
   WEEK_OPTIONS, weekStyle, validateData, formatTaipei, formatLastUpdate, decryptToken,
-  parseRisText, parseRisJson, parseCapturedAt, computeActual, actualStyle, completionRate, formatRate, taipeiDateString, buildNextData,
+  parseRisText, parseRisJson, parseCapturedAt, computeActual, actualStyle, completionRate, formatRate, taipeiDateString,
   taipeiDateTimeString, historyColumns, buildHistoryRow, upsertHistory,
-  expectedColumns, buildExpectedRow, appendCsvRow,
-} from './core.js?v=20261123a';
-import { getFile, putFile, getText, putText } from './github.js?v=20261123a';
+  expectedColumns, buildExpectedRow, appendCsvRow, mergeForSave, shouldReplaceActual,
+} from './core.js?v=20261215a';
+import { getFile, putFile, getText, putText } from './github.js?v=20261215a';
 
 const $ = (id) => document.getElementById(id);
 const HISTORY_PATH = 'history.csv';
 const EXPECTED_PATH = 'expected_history.csv';
+const MAX_RETRIES = 3; // 409 re-read retries per file
 const TOKEN_FAILURE = 'Token 已失效或權限不足，請管理者更新';
 
 let token = null;   // decrypted PAT, memory only
@@ -141,6 +142,7 @@ async function onRisFile() {
     ris = {
       records, result: null, captureDate: $('ris-date').value, skipped: stats.skipped,
       fileTime: taipeiDateTimeString(when),
+      capturedAt: when.toISOString(), // same source as the history ID; compared with data.actual.capturedAt on save
     };
     setMsg('ris-msg', '已解析（尚未儲存，按下方「儲存」才會發佈）', 'ok');
     renderRis();
@@ -186,11 +188,8 @@ async function save() {
   if (sels.some((s) => s.value === '')) { setMsg('save-msg', '每一項都要選擇週數', 'err'); return; }
   const weeksById = Object.fromEntries(sels.map((s) => [s.dataset.id, Number(s.value)]));
   if (ris && !ris.captureDate) { setMsg('ris-msg', '請選擇擷取日', 'err'); setMsg('save-msg', '請選擇擷取日', 'err'); return; }
-  const next = buildNextData(
-    current.data, weeksById,
-    ris ? { ...ris.result, captureDate: ris.captureDate } : null,
-    new Date().toISOString(),
-  );
+  const nowIso = new Date().toISOString();
+  const risResult = ris ? { ...ris.result, captureDate: ris.captureDate, capturedAt: ris.capturedAt } : null;
   const savedAt = taipeiDateTimeString(new Date()); // row ID: Taipei time at the moment of pressing save
   saving = true;
   $('save-btn').disabled = true;
@@ -198,31 +197,56 @@ async function save() {
   setMsg('save-msg', '儲存中…');
   let historyDone = false;
   try {
-    if (ris) {
+    if (risResult) {
       const items = current.data.items;
       const row = buildHistoryRow({
-        fileTime: ris.fileTime, captureDate: ris.captureDate, analyzedAt: taipeiDateTimeString(new Date(next.lastUpdate)),
+        fileTime: ris.fileTime, captureDate: ris.captureDate, analyzedAt: taipeiDateTimeString(new Date(nowIso)),
         examStart: ris.result.examStart, examEnd: ris.result.examEnd,
         records: ris.records.length, pendingTotal: ris.result.pendingTotal,
         days: ris.result.days, counts: ris.result.counts, done: ris.result.done,
       }, items);
-      const old = await getText(token, HISTORY_PATH);
-      const text = upsertHistory(old ? old.text : '', row, historyColumns(items));
-      await putText(token, HISTORY_PATH, text, old ? old.sha : undefined, `Add analysis ${ris.fileTime}`);
+      // On 409 (another writer, e.g. the upload API) re-read history.csv and upsert again.
+      for (let attempt = 0; ; attempt += 1) {
+        const old = await getText(token, HISTORY_PATH);
+        const text = upsertHistory(old ? old.text : '', row, historyColumns(items));
+        try {
+          await putText(token, HISTORY_PATH, text, old ? old.sha : undefined, `Add analysis ${ris.fileTime}`);
+          break;
+        } catch (e) {
+          if (e.status !== 409 || attempt >= MAX_RETRIES) throw e;
+        }
+      }
       historyDone = true;
     }
-    const sha = await putFile(token, next, current.sha);
+    // On 409 re-read data.json and merge again so a newer actual written elsewhere is never overwritten.
+    let base = current;
+    let next; let sha;
+    for (let attempt = 0; ; attempt += 1) {
+      next = mergeForSave(base.data, weeksById, risResult, nowIso);
+      try {
+        sha = await putFile(token, next, base.sha);
+        break;
+      } catch (e) {
+        if (e.status !== 409 || attempt >= MAX_RETRIES) throw e;
+        const r = await getFile(token);
+        const v = validateData(r.data);
+        if (!v.ok) throw new Error('data.json 格式錯誤，請聯絡管理者');
+        base = { data: v.data, sha: r.sha };
+      }
+    }
+    const staleRis = risResult && !shouldReplaceActual(base.data, risResult.capturedAt);
     current = { data: next, sha };
     $('last-update').textContent = formatTaipei(new Date(next.lastUpdate), false);
     clearRis('已儲存，上傳狀態已清除');
+    const staleNote = staleRis ? '。這份清單比線上資料舊：已記入分析記錄，公告表的實際等待時間未更新' : '';
     try {
       const items = next.items;
       const oldExp = await getText(token, EXPECTED_PATH);
       const text = appendCsvRow(oldExp ? oldExp.text : '', buildExpectedRow(savedAt, items), expectedColumns(items));
       await putText(token, EXPECTED_PATH, text, oldExp ? oldExp.sha : undefined, `Log expected weeks ${savedAt}`);
-      setMsg('save-msg', '已儲存，約 1 分鐘後前台更新', 'ok');
+      setMsg('save-msg', `已儲存，約 1 分鐘後前台更新${staleNote}`, 'ok');
     } catch (e2) {
-      setMsg('save-msg', `公告表已更新，但預計等候記錄寫入失敗；再按一次儲存可補記（時間為補存當下）（${errorText(e2)}）`, 'err');
+      setMsg('save-msg', `公告表已更新，但預計等候記錄寫入失敗；再按一次儲存可補記（時間為補存當下）（${errorText(e2)}）${staleNote}`, 'err');
     }
   } catch (e) {
     const t = errorText(e);
