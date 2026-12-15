@@ -190,7 +190,7 @@ function parseListRows(rows, cols, fail, { strictDate }) {
     if (!KNOWN_STATUSES.has(status)) fail('unknown_status', `JSON 含未知狀態值「${status}」`);
     if (status.startsWith('檢查畢')) examined += 1;
     const m = strictDate
-      ? /^(\d{4})\/(\d{2})\/(\d{2})( \d{2}:\d{2}:\d{2})?$/.exec(r[iDate])
+      ? /^(\d{4})\/(\d{2})\/(\d{2})(?: ([01]\d|2[0-3]):([0-5]\d):([0-5]\d))?$/.exec(r[iDate])
       : /^(\d{4})\/(\d{2})\/(\d{2})\b/.exec(String(r[iDate] ?? '').trim());
     if (!m || !isRealDate(Number(m[1]), Number(m[2]), Number(m[3]))) {
       if (strictDate) fail('row_format', 'bad exam date');

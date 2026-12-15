@@ -222,7 +222,10 @@ async function save() {
     let base = current;
     let next; let sha;
     for (let attempt = 0; ; attempt += 1) {
-      next = mergeForSave(base.data, weeksById, risResult, nowIso);
+      // Fresh timestamp per attempt, never earlier than the lastUpdate we are merging onto.
+      const attemptIso = new Date().toISOString();
+      const stamp = Date.parse(base.data.lastUpdate) > Date.parse(attemptIso) ? base.data.lastUpdate : attemptIso;
+      next = mergeForSave(base.data, weeksById, risResult, stamp);
       try {
         sha = await putFile(token, next, base.sha);
         break;

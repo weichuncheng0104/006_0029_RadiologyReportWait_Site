@@ -59,6 +59,9 @@ const REJECTS = [
   ['query_select', () => mk({ query: { 起迄日期: '2026/11/03~2026/12/15', 醫師: 'X', 狀態: '--All--', 檢查別: '--All--' } })],
   ['row_format', () => mk({ rows: [['2026/11/03', '檢查畢 已發送']] })],
   ['row_format', () => mk({ rows: [['2026/11/03 08:12:00x', '檢查畢 已發送', 'CHEST PA']] })],
+  ['row_format', () => mk({ rows: [['2026/11/03 24:00:00', '檢查畢 已發送', 'CHEST PA']] })],
+  ['row_format', () => mk({ rows: [['2026/11/03 08:60:00', '檢查畢 已發送', 'CHEST PA']] })],
+  ['row_format', () => mk({ rows: [['2026/11/03 08:00:60', '檢查畢 已發送', 'CHEST PA']] })],
   ['unknown_status', () => mk({ rows: [['2026/11/03', 'XX', 'CHEST PA']] })],
   ['unknown_status', () => mk({ rows: [['2026/11/03', ' 檢查畢 已發送', 'CHEST PA']] })],
   ['no_examined', () => mk({ rows: [['2026/11/03', '尚未處理', 'CHEST PA']] })],
@@ -69,6 +72,10 @@ for (const [reason, build] of REJECTS) {
     assert.equal(reasonOf(build()), reason);
   });
 }
+
+test('exam time upper bound 23:59:59 is accepted', () => {
+  assert.equal(reasonOf(mk({ rows: [['2026/11/03 23:59:59', '檢查畢 已發送', 'CHEST PA']] })), null);
+});
 
 test('query end uses Taipei date', () => {
   const at = '2026-12-14T17:30:00Z';
