@@ -1,61 +1,61 @@
 {
-  "lastUpdate": "2026-12-17T09:01:05.507Z",
+  "lastUpdate": "2026-12-18T01:00:49.018Z",
   "items": [
     {
       "id": "xray",
       "name": "X 光",
       "weeks": 5,
       "actualDays": 42,
-      "completionRate": 55.4
+      "completionRate": 56.5
     },
     {
       "id": "ct",
       "name": "CT",
       "weeks": 2,
-      "actualDays": 16,
-      "completionRate": 88.8
+      "actualDays": 17,
+      "completionRate": 89.2
     },
     {
       "id": "mri",
       "name": "MRI",
       "weeks": 2,
-      "actualDays": 16,
-      "completionRate": 79.3
+      "actualDays": 17,
+      "completionRate": 78.4
     },
     {
       "id": "mammo",
       "name": "乳房攝影",
       "weeks": 2,
-      "actualDays": 16,
-      "completionRate": 85.6
+      "actualDays": 17,
+      "completionRate": 83.7
     },
     {
       "id": "bmd",
       "name": "骨密度",
       "weeks": 2,
-      "actualDays": 1,
-      "completionRate": 95.1
+      "actualDays": 2,
+      "completionRate": 93.8
     },
     {
       "id": "abd_us",
       "name": "腹部超音波",
       "weeks": 2,
-      "actualDays": 9,
-      "completionRate": 92.8
+      "actualDays": 10,
+      "completionRate": 92.9
     },
     {
       "id": "breast_us",
       "name": "乳房超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 78.4
+      "completionRate": 80.1
     },
     {
       "id": "thyroid_us",
       "name": "甲狀腺／頸部超音波",
       "weeks": 2,
-      "actualDays": 38,
-      "completionRate": 89.3
+      "actualDays": 39,
+      "completionRate": 88.1
     },
     {
       "id": "carotid_us",
@@ -69,21 +69,21 @@
       "name": "四肢血管超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 4.7
+      "completionRate": 5
     },
     {
       "id": "other_us",
       "name": "其他超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 22
+      "completionRate": 21.7
     }
   ],
   "actual": {
-    "captureDate": "2026-12-17",
-    "uploadedAt": "2026-12-17T09:01:05.507Z",
-    "examStart": "2026-11-05",
-    "examEnd": "2026-12-17",
-    "capturedAt": "2026-12-17T09:00:30.143Z"
+    "captureDate": "2026-12-18",
+    "uploadedAt": "2026-12-18T01:00:49.018Z",
+    "examStart": "2026-11-06",
+    "examEnd": "2026-12-18",
+    "capturedAt": "2026-12-18T01:00:14.829Z"
   }
 }
