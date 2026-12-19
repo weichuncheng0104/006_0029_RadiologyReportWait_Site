@@ -1,33 +1,33 @@
 {
-  "lastUpdate": "2026-12-19T01:00:51.763Z",
+  "lastUpdate": "2026-12-19T09:01:07.632Z",
   "items": [
     {
       "id": "xray",
       "name": "X 光",
       "weeks": 5,
       "actualDays": 42,
-      "completionRate": 56.7
+      "completionRate": 56.5
     },
     {
       "id": "ct",
       "name": "CT",
       "weeks": 2,
-      "actualDays": 18,
-      "completionRate": 87.5
+      "actualDays": 11,
+      "completionRate": 90.4
     },
     {
       "id": "mri",
       "name": "MRI",
       "weeks": 2,
       "actualDays": 18,
-      "completionRate": 76.3
+      "completionRate": 76.5
     },
     {
       "id": "mammo",
       "name": "乳房攝影",
       "weeks": 2,
       "actualDays": 18,
-      "completionRate": 82
+      "completionRate": 83.9
     },
     {
       "id": "bmd",
@@ -81,9 +81,9 @@
   ],
   "actual": {
     "captureDate": "2026-12-19",
-    "uploadedAt": "2026-12-19T01:00:51.763Z",
+    "uploadedAt": "2026-12-19T09:01:07.632Z",
     "examStart": "2026-11-07",
     "examEnd": "2026-12-19",
-    "capturedAt": "2026-12-19T01:00:19.775Z"
+    "capturedAt": "2026-12-19T09:00:31.812Z"
   }
 }
