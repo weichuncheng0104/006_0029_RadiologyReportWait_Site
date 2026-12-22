@@ -1,68 +1,68 @@
 {
-  "lastUpdate": "2026-12-22T01:01:04.284Z",
+  "lastUpdate": "2026-12-22T09:00:54.043Z",
   "items": [
     {
       "id": "xray",
       "name": "X 光",
       "weeks": 5,
       "actualDays": 42,
-      "completionRate": 56.1
+      "completionRate": 57.2
     },
     {
       "id": "ct",
       "name": "CT",
       "weeks": 2,
       "actualDays": 12,
-      "completionRate": 92.8
+      "completionRate": 93.3
     },
     {
       "id": "mri",
       "name": "MRI",
       "weeks": 2,
       "actualDays": 21,
-      "completionRate": 79.3
+      "completionRate": 81.4
     },
     {
       "id": "mammo",
       "name": "乳房攝影",
       "weeks": 2,
       "actualDays": 21,
-      "completionRate": 80.5
+      "completionRate": 83.1
     },
     {
       "id": "bmd",
       "name": "骨密度",
       "weeks": 2,
       "actualDays": 6,
-      "completionRate": 94.5
+      "completionRate": 92.7
     },
     {
       "id": "abd_us",
       "name": "腹部超音波",
       "weeks": 2,
       "actualDays": 14,
-      "completionRate": 90
+      "completionRate": 90.1
     },
     {
       "id": "breast_us",
       "name": "乳房超音波",
       "weeks": 2,
       "actualDays": 34,
-      "completionRate": 78.5
+      "completionRate": 78
     },
     {
       "id": "thyroid_us",
       "name": "甲狀腺／頸部超音波",
       "weeks": 2,
       "actualDays": 29,
-      "completionRate": 87.1
+      "completionRate": 86.7
     },
     {
       "id": "carotid_us",
       "name": "頸動脈超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 41.1
+      "completionRate": 40.7
     },
     {
       "id": "vascular_us",
@@ -76,14 +76,14 @@
       "name": "其他超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 21.5
+      "completionRate": 21.6
     }
   ],
   "actual": {
     "captureDate": "2026-12-22",
-    "uploadedAt": "2026-12-22T01:01:04.284Z",
+    "uploadedAt": "2026-12-22T09:00:54.043Z",
     "examStart": "2026-11-10",
     "examEnd": "2026-12-22",
-    "capturedAt": "2026-12-22T01:00:27.372Z"
+    "capturedAt": "2026-12-22T09:00:18.695Z"
   }
 }
