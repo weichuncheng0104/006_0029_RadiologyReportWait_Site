@@ -1,89 +1,89 @@
 {
-  "lastUpdate": "2026-12-21T09:01:15.154Z",
+  "lastUpdate": "2026-12-22T01:01:04.284Z",
   "items": [
     {
       "id": "xray",
       "name": "X 光",
       "weeks": 5,
       "actualDays": 42,
-      "completionRate": 55.5
+      "completionRate": 56.1
     },
     {
       "id": "ct",
       "name": "CT",
       "weeks": 2,
-      "actualDays": 11,
+      "actualDays": 12,
       "completionRate": 92.8
     },
     {
       "id": "mri",
       "name": "MRI",
       "weeks": 2,
-      "actualDays": 20,
-      "completionRate": 79.5
+      "actualDays": 21,
+      "completionRate": 79.3
     },
     {
       "id": "mammo",
       "name": "乳房攝影",
       "weeks": 2,
-      "actualDays": 20,
-      "completionRate": 83.2
+      "actualDays": 21,
+      "completionRate": 80.5
     },
     {
       "id": "bmd",
       "name": "骨密度",
       "weeks": 2,
-      "actualDays": 5,
-      "completionRate": 94.9
+      "actualDays": 6,
+      "completionRate": 94.5
     },
     {
       "id": "abd_us",
       "name": "腹部超音波",
       "weeks": 2,
-      "actualDays": 13,
-      "completionRate": 90.8
+      "actualDays": 14,
+      "completionRate": 90
     },
     {
       "id": "breast_us",
       "name": "乳房超音波",
       "weeks": 2,
-      "actualDays": 33,
-      "completionRate": 78.4
+      "actualDays": 34,
+      "completionRate": 78.5
     },
     {
       "id": "thyroid_us",
       "name": "甲狀腺／頸部超音波",
       "weeks": 2,
-      "actualDays": 42,
-      "completionRate": 86.2
+      "actualDays": 29,
+      "completionRate": 87.1
     },
     {
       "id": "carotid_us",
       "name": "頸動脈超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 40.7
+      "completionRate": 41.1
     },
     {
       "id": "vascular_us",
       "name": "四肢血管超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 4.6
+      "completionRate": 4.7
     },
     {
       "id": "other_us",
       "name": "其他超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 21.3
+      "completionRate": 21.5
     }
   ],
   "actual": {
-    "captureDate": "2026-12-21",
-    "uploadedAt": "2026-12-21T09:01:15.154Z",
-    "examStart": "2026-11-09",
-    "examEnd": "2026-12-21",
-    "capturedAt": "2026-12-21T09:00:32.367Z"
+    "captureDate": "2026-12-22",
+    "uploadedAt": "2026-12-22T01:01:04.284Z",
+    "examStart": "2026-11-10",
+    "examEnd": "2026-12-22",
+    "capturedAt": "2026-12-22T01:00:27.372Z"
   }
 }
