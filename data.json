@@ -1,19 +1,19 @@
 {
-  "lastUpdate": "2026-12-25T01:00:42.198Z",
+  "lastUpdate": "2026-12-25T09:01:01.657Z",
   "items": [
     {
       "id": "xray",
       "name": "X 光",
       "weeks": 5,
       "actualDays": 42,
-      "completionRate": 58.8
+      "completionRate": 59.2
     },
     {
       "id": "ct",
       "name": "CT",
       "weeks": 2,
       "actualDays": 15,
-      "completionRate": 88.9
+      "completionRate": 89.6
     },
     {
       "id": "mri",
@@ -76,14 +76,14 @@
       "name": "其他超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 20.7
+      "completionRate": 20.6
     }
   ],
   "actual": {
     "captureDate": "2026-12-25",
-    "uploadedAt": "2026-12-25T01:00:42.198Z",
+    "uploadedAt": "2026-12-25T09:01:01.657Z",
     "examStart": "2026-11-13",
     "examEnd": "2026-12-25",
-    "capturedAt": "2026-12-25T01:00:09.832Z"
+    "capturedAt": "2026-12-25T09:00:25.642Z"
   }
 }
