@@ -1,89 +1,89 @@
 {
-  "lastUpdate": "2026-12-25T09:01:01.657Z",
+  "lastUpdate": "2026-12-26T01:00:42.030Z",
   "items": [
     {
       "id": "xray",
       "name": "X 光",
       "weeks": 5,
       "actualDays": 42,
-      "completionRate": 59.2
+      "completionRate": 58.9
     },
     {
       "id": "ct",
       "name": "CT",
       "weeks": 2,
-      "actualDays": 15,
-      "completionRate": 89.6
+      "actualDays": 16,
+      "completionRate": 89.2
     },
     {
       "id": "mri",
       "name": "MRI",
       "weeks": 2,
-      "actualDays": 24,
-      "completionRate": 80.9
+      "actualDays": 25,
+      "completionRate": 80.2
     },
     {
       "id": "mammo",
       "name": "乳房攝影",
       "weeks": 2,
-      "actualDays": 24,
-      "completionRate": 81.9
+      "actualDays": 25,
+      "completionRate": 81.4
     },
     {
       "id": "bmd",
       "name": "骨密度",
       "weeks": 2,
-      "actualDays": 9,
-      "completionRate": 88.8
+      "actualDays": 10,
+      "completionRate": 87.7
     },
     {
       "id": "abd_us",
       "name": "腹部超音波",
       "weeks": 2,
-      "actualDays": 15,
-      "completionRate": 92.7
+      "actualDays": 16,
+      "completionRate": 92.4
     },
     {
       "id": "breast_us",
       "name": "乳房超音波",
       "weeks": 2,
-      "actualDays": 37,
-      "completionRate": 77
+      "actualDays": 38,
+      "completionRate": 76.2
     },
     {
       "id": "thyroid_us",
       "name": "甲狀腺／頸部超音波",
       "weeks": 2,
-      "actualDays": 32,
-      "completionRate": 84.9
+      "actualDays": 33,
+      "completionRate": 84
     },
     {
       "id": "carotid_us",
       "name": "頸動脈超音波",
       "weeks": 2,
-      "actualDays": 42,
-      "completionRate": 42.8
+      "actualDays": 40,
+      "completionRate": 41.5
     },
     {
       "id": "vascular_us",
       "name": "四肢血管超音波",
       "weeks": 2,
-      "actualDays": 42,
-      "completionRate": 5.1
+      "actualDays": 40,
+      "completionRate": 5
     },
     {
       "id": "other_us",
       "name": "其他超音波",
       "weeks": 2,
       "actualDays": 42,
-      "completionRate": 20.6
+      "completionRate": 20.5
     }
   ],
   "actual": {
-    "captureDate": "2026-12-25",
-    "uploadedAt": "2026-12-25T09:01:01.657Z",
-    "examStart": "2026-11-13",
-    "examEnd": "2026-12-25",
-    "capturedAt": "2026-12-25T09:00:25.642Z"
+    "captureDate": "2026-12-26",
+    "uploadedAt": "2026-12-26T01:00:42.030Z",
+    "examStart": "2026-11-14",
+    "examEnd": "2026-12-26",
+    "capturedAt": "2026-12-26T01:00:12.225Z"
   }
 }
