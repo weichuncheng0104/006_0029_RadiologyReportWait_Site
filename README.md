@@ -1,16 +1,8 @@
 # 放射科報告預計等候時間公告表
 
-- 前台：https://weichuncheng0104.github.io/006_0029_RadiologyReportWait_Site/
-- 後台：前台右上角「後台」→ 輸入密碼 → 調整週數 → 儲存（約 1 分鐘後前台更新）
-
-## 運作方式
-
-- 週數資料在 `data.json`；後台儲存時經 GitHub API 寫回此檔。
-- 寫入用的 GitHub fine-grained token（僅限本 repo、Contents 讀寫）以後台密碼加密後存於 `token.enc.json`（PBKDF2-SHA256 600,000 次 → AES-GCM）。輸入正確密碼才能在瀏覽器中解開；解開的 token 只留在該頁記憶體，重新整理即清除。
-- 後台登入後可開「書籤安裝頁」（MJB3W001 清單打包書籤與操作說明），內容以同一組密碼加密存於 `bookmarklet.enc.json`。
-- 換 token 或換密碼：由管理端重新產生 `token.enc.json`（換密碼時連同 `bookmarklet.enc.json`）後推上本 repo。舊 token 請至 GitHub → Settings → Developer settings → Fine-grained tokens 刪除。
-
-## 其他
-
-- 如需增刪類別，直接編輯 `data.json`（`weeks` 只能是 1–5：1＝一週、2＝兩週、3＝三週、4＝四週、5＝四週以上）。
-- 測試：`node --test`（Node 18+）。
+- [前台](https://weichuncheng0104.github.io/006_0029_RadiologyReportWait_Site/) 保留原網址及四欄。重新整理會取得最新公告，讀取失敗時顯示錯誤。
+- 右上角「後台」連至管理服務。請先確認管理網址為 https://rrw-upload-api.vercel.app/admin.html 再輸入密碼。從舊管理網址進入會自動轉址。
+- 預估選單有一週、兩週、三週、四週、四週以上。匯入檔案時瀏覽器只送出統計摘要。若出現儲存結果不明，可直接在同一畫面重試，避免重複紀錄。若資料已變更，重新載入後再確認選單並重新選檔。
+- 登入後可下載歷史統計和預估紀錄，以及開啟書籤安裝頁。離開共用電腦前請登出並妥善保管下載檔案。
+- 新版設計由伺服器保存歷史，不再逐次提交到此公開 repo。原先公開的 Git 歷史與既有副本仍可能被讀取。使用者也可自行保存各次公開公告。
+- 測試採用 Node.js 24，在網站目錄執行 `node --test`。

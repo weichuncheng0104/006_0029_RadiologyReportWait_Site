@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>後台｜放射科報告預計等候時間公告表</title>
-  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="style.css?v=20261227a">
 </head>
 <body>
   <header class="topbar">
     <h1>後台｜放射科報告預計等候時間</h1>
-    <a class="btn" href="index.html">回前台</a>
+    <a class="btn" href="https://weichuncheng0104.github.io/006_0029_RadiologyReportWait_Site/">回前台</a>
   </header>
   <main>
-    <section class="panel" id="login">
+    <section class="panel" id="login" hidden>
       <label for="pw">請輸入密碼</label>
-      <input id="pw" type="password" autocomplete="current-password">
+      <input id="pw" disabled type="password" autocomplete="current-password">
       <button class="btn primary" id="login-btn" type="button">進入</button>
-      <p class="msg err" id="login-msg"></p>
+      <p class="msg err" id="login-msg" role="status"></p>
     </section>
 
     <section id="editor" hidden>
+      <button class="btn secondary" id="logout-btn" type="button">登出</button>
       <p class="meta">LastUpdate: <span id="last-update">—</span></p>
       <table class="board">
         <thead><tr><th>檢查類別</th><th>預計檢查後報告等候時間</th></tr></thead>
@@ -28,7 +29,7 @@
       </table>
       <section class="panel" id="ris-panel">
         <h2>上傳待報清單</h2>
-        <p class="hint">檔案只在本機瀏覽器解析，不會上傳。</p>
+        <p class="hint">原檔只在瀏覽器解析。儲存時只送出統計結果。</p>
         <label for="ris-file">RIS 清單（.txt 或書籤 .json）</label>
         <input id="ris-file" type="file" accept=".txt,.json">
         <label for="ris-date">擷取日</label>
@@ -50,15 +51,15 @@
         <button class="btn secondary" id="download-btn" type="button">下載每日等待時間分析.csv</button>
         <button class="btn secondary" id="download-expected-btn" type="button">下載預計等候時間記錄.csv</button>
       </div>
-      <p class="msg" id="save-msg"></p>
+      <p class="msg" id="save-msg" role="status"></p>
       <section class="panel" id="bm-panel">
         <h2>MJB3W001 清單打包書籤</h2>
         <p class="hint">在新分頁開啟書籤安裝頁與操作說明，把綠色按鈕拖到書籤列即可。</p>
-        <a class="btn secondary" id="bm-link" target="_blank" hidden>開啟書籤安裝頁</a>
+        <a class="btn secondary" id="bm-link" rel="noopener noreferrer" target="_blank" hidden>開啟書籤安裝頁</a>
         <p class="msg" id="bm-msg"></p>
       </section>
     </section>
   </main>
-  <script type="module" src="admin.js?v=20261215a"></script>
+  <script type="module" src="admin.js?v=20261227a"></script>
 </body>
 </html>

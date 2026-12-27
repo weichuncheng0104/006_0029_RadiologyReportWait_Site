@@ -1,5 +1,7 @@
-// Public board: clock, data.json fetch, table rendering.
-import { legendEntries, weekStyle, actualStyle, formatRate, validateData, formatTaipei, formatLastUpdate, buildDataUrl } from './core.js?v=20261215a';
+// Public board: clock, anonymous current summary, table rendering.
+import { legendEntries, weekStyle, actualStyle, formatRate, validateData, formatTaipei, formatLastUpdate } from './core.js?v=20261227a';
+
+import { requestBoard } from './ui-client.js?v=20261227a';
 
 const $ = (id) => document.getElementById(id);
 
@@ -51,9 +53,7 @@ function renderRows(items, actual, hasRate) {
 
 async function load() {
   try {
-    const res = await fetch(buildDataUrl('./', Date.now()), { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const v = validateData(await res.json());
+    const v = validateData(await requestBoard());
     if (!v.ok) throw new Error(v.error);
     const actual = v.data.actual ?? null;
     if (actual) {
